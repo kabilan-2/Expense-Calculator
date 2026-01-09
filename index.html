@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Calculator</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+<header class="header">
+  <div class="header-content">
+    <h1>Expense Calculator</h1>
+    <p>Track and manage your expenses</p>
+  </div>
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="darkToggle" role="button" aria-label="Toggle theme" tabindex="0">
+    <div class="toggle-thumb">
+      <!-- Sun -->
+      <svg class="icon sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5"/>
+        <g stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="4"/>
+          <line x1="12" y1="20" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+          <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="4" y2="12"/>
+          <line x1="20" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+          <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+        </g>
+      </svg>
+
+      <!-- Moon -->
+      <svg class="icon moon" viewBox="0 0 24 24">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3
+                 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="layout">
+
+    <aside class="calendar-section">
+      <div class="calendar-card">
+        <div class="calendar-header">
+          <button id="prevMonth">←</button>
+          <select id="monthSelect"></select>
+          <input type="number" id="yearInput" />
+          <button id="nextMonth">→</button>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </div>
+    </aside>
+
+    <section class="content-section">
+      <div class="action-buttons">
+        <button id="addExpenseBtn" class="btn btn-primary">+ Add Expense</button>
+       <button class="btn" onclick="exportPDF()">Export PDF</button>
+      </div>
+      
+
+      <div id="expenseForm" class="form-card" style="display:none;">
+        <button id="closeExpenseForm" aria-label="Close form">×</button>
+        <br><br>
+        <h2>Add Expense</h2>
+        <form id="expenseFormElement">
+          <textarea id="reason" placeholder="Reason" required></textarea>
+          <input id="amount" type="number" placeholder="Amount" required />
+          <div class="currency-wrapper">
+  <input type="text" id="currencySearch" placeholder="Search currency..." autocomplete="off"
+  />
+  <select id="currency"></select>
+</div>
+          <input id="date" type="date" required />
+          <button id="saveBtn" type="submit" class="btn btn-primary full-width">Save</button>
+          
+        </form>
+      </div>
+
+      <div id="expenseList"></div>
+
+      <div class="chart-wrapper">
+        <canvas id="monthlyChart"></canvas><br><br>
+        <div id="selectedMonthTotals" class="selected-month-totals"></div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

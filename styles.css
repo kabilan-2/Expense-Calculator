@@ -1,0 +1,452 @@
+/* ===============================
+   RESET & VIEWPORT FIT
+================================ */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===============================
+   BASE
+================================ */
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f3f4f6;
+  color: #111;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.header {
+  background: #2563eb;
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
+  position: relative;
+  border-radius: 0 0 12px 12px;
+}
+
+/* ===============================
+   THEME TOGGLE
+================================ */
+.theme-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 24px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  padding: 3px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.toggle-thumb {
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(0);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.icon.sun {
+  stroke: #f59e0b;
+}
+
+.icon.moon {
+  stroke: #e5e7eb;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+/* Dark Toggle */
+body.dark .theme-toggle {
+  background: #374151;
+}
+
+body.dark .toggle-thumb {
+  transform: translateX(20px);
+  background: #111827;
+}
+
+body.dark .icon.sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+body.dark .icon.moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ===============================
+   CONTAINER & LAYOUT
+================================ */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: clamp(12px, 4vw, 20px);
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.calendar-section,
+.content-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   
+  justify-content: flex-start; 
+}
+
+/* ===============================
+   CARDS
+================================ */
+.calendar-card,
+.form-card,
+.expense-item {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.calendar-card {
+  max-width: 360px;
+  margin: auto;
+}
+
+.calendar-card:hover,
+.form-card:hover,
+.expense-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   CALENDAR HEADER (MODERN)
+================================ */
+.calendar-header {
+  display: grid;
+  grid-template-columns: 36px 1fr 64px 36px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.calendar-header button {
+  background: #e5e7eb;
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.calendar-header select,
+.calendar-header input {
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  text-align: center;
+  font-weight: 600;
+  background: #f9fafb;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.calendar-header input[type="number"] {
+  max-width: 100%;
+}
+
+/* ===============================
+   CALENDAR GRID
+================================ */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  min-height: 280px; /* prevent layout jump for short months */
+}
+
+.calendar-day {
+  aspect-ratio: 1 / 1;
+  font-size: clamp(10px, 2.5vw, 13px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9fafb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.calendar-day:hover {
+  background: #e5e7eb;
+  transform: scale(1.05);
+}
+
+.calendar-day.selected {
+  background: #2563eb;
+  color: white;
+}
+
+.has-expense {
+  border-bottom: 3px solid #10b981;
+}
+
+/* ===============================
+   BUTTONS & INPUTS
+================================ */
+.btn {
+  padding: 10px 16px;
+  margin: 5px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #4b5563;
+  transform: translateY(-2px);
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ===============================
+   SEARCHABLE CURRENCY DROPDOWN
+================================ */
+.currency-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+#currencySearch {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+#currency {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* ===============================
+   CHART
+================================ */
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* ===============================
+   EXPENSE LIST SCROLL
+================================ */
+#expenseList {
+  max-height: 400px;  /* scrollable if many items */
+  overflow-y: auto;
+  margin-top: 12px;
+  width: 100%;
+}
+
+/* ===============================
+   TEXT SAFETY
+================================ */
+.expense-item {
+  overflow-wrap: break-word;
+}
+
+/* ===============================
+   DARK MODE
+================================ */
+body.dark {
+  background: #111827;
+  color: #f3f4f6;
+}
+
+body.dark .calendar-card,
+body.dark .form-card,
+body.dark .expense-item {
+  background: #1f2937;
+  box-shadow: none;
+}
+
+body.dark .calendar-day {
+  background: #1f2937;
+}
+
+body.dark .calendar-day:hover {
+  background: #2563eb;
+  color: white;
+}
+
+/* ===============================
+   FORM CARD - close button
+================================ */
+.form-card {
+  position: relative;
+}
+
+#closeExpenseForm {
+  position: absolute;
+  background: transparent;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+  color: inherit;
+  line-height: 1;
+  border-radius: 6px;
+  padding: 10px 8px;
+}
+
+/* ===============================
+   MODERN FORM FIELDS
+================================ */
+.form-card h2 {
+  margin-top: 2px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+#expenseFormElement {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+#expenseFormElement textarea,
+#expenseFormElement input[type="number"],
+#expenseFormElement input[type="date"],
+#expenseFormElement select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ee;
+  background: #ffffff;
+  font-size: 14px;
+  transition: box-shadow 0.18s ease, transform 0.12s ease, border-color 0.12s ease;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  min-height: 44px;
+}
+
+#expenseFormElement textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.4;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+#expenseFormElement textarea:focus,
+#expenseFormElement input:focus,
+#expenseFormElement select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.08), 0 0 0 4px rgba(37,99,235,0.06);
+  transform: translateY(-1px);
+}
+
+#expenseFormElement ::placeholder {
+  color: #000000;
+}
+
+#expenseFormElement .full-width {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* ===============================
+   ACTION BUTTONS
+================================ */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap; /* allows PDF button to stay visible */
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.action-buttons .btn {
+  flex: 1 1 140px; /* min width, can shrink */
+}
+
+/* ===============================
+   MOBILE
+================================ */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .calendar-card {
+    max-width: 100%;
+  }
+
+  .calendar-day {
+    font-size: 11px;
+  }
+
+  #expenseFormElement {
+    gap: 10px;
+  }
+}
